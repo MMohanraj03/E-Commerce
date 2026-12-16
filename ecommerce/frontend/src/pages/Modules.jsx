@@ -182,7 +182,7 @@ export function GiftCardsPage({ user }) {
   );
 }
 
-export function SupportPage({ user }) {
+export function SupportPage({ user, season, setSeason }) {
   const [tickets, setTickets] = useState([]);
   const [form, setForm] = useState({ subject: '', category: 'Order Issue', message: '' });
 
@@ -206,12 +206,29 @@ export function SupportPage({ user }) {
 
   return (
     <main className="max-w-4xl mx-auto px-6 py-10 space-y-8">
-      <div className="flex items-center gap-3">
-        <HelpCircle className="text-[#1B4332]" size={32} />
-        <div>
-          <h1 className="text-3xl font-extrabold">Customer Support Center</h1>
-          <p className="text-sm text-gray-500">FAQs, order help, and direct support tickets.</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <HelpCircle className="text-[#1B4332]" size={32} />
+          <div>
+            <h1 className="text-3xl font-extrabold">Help Center &amp; Preferences</h1>
+            <p className="text-sm text-gray-500">FAQs, order help, seasonal theme settings, and support tickets.</p>
+          </div>
         </div>
+        {setSeason && (
+          <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-2">
+            <span className="text-xs font-semibold text-gray-600">Season Theme:</span>
+            <select
+              aria-label="Season animation"
+              value={season}
+              onChange={(e) => setSeason(e.target.value)}
+              className="text-xs font-semibold bg-transparent focus:outline-none cursor-pointer"
+            >
+              <option value="christmas">❄️ Christmas Snow</option>
+              <option value="diwali">🎆 Diwali Crackers</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        )}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         <form onSubmit={submit} className={card + ' space-y-3'}>

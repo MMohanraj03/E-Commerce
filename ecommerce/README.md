@@ -1,14 +1,48 @@
-# Leaf & Kettle – full-stack store
-Stack: React (Vite) + Tailwind, Express, PostgreSQL, Razorpay, Gmail (Nodemailer).
-## Run locally
-1. Create a Postgres DB, then `psql $DATABASE_URL -f backend/schema.sql`
-2. Copy `.env.example` to `backend/.env` and fill it. Generate JWT_SECRET with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. Gmail needs 2-Step Verification and an App Password. Use Razorpay TEST keys.
-3. `cd backend && npm i && npm run dev`   |   `cd frontend && npm i && npm run dev`
-4. Register with the email set as ADMIN_EMAIL to get the admin role.
-## Razorpay webhook
-Dashboard > Webhooks > URL `https://YOUR-API/api/webhooks/razorpay`, events `payment.captured`, `payment.failed`, `order.paid`, and put the secret in RAZORPAY_WEBHOOK_SECRET. For local testing use a tunnel such as ngrok.
-## Deploy
-- Backend on Render (root `backend`, start `npm start`), managed Postgres, same env vars, NODE_ENV=production, CLIENT_URL = your Vercel URL.
-- Frontend on Vercel (root `frontend`), env `VITE_API_URL` = your Render URL.
-## Admin API
-`GET /api/admin/stats`, `POST /api/admin/products`, `PATCH /api/admin/orders/:id`, `POST /api/admin/orders/:id/refund` (admin cookie required).
+# Leaf & Kettle — E-Commerce Store
+
+A full-stack e-commerce website built with **React (Vite + Tailwind CSS)** on the frontend and **Node.js (Express + PostgreSQL)** on the backend.
+
+---
+
+## Project Structure (Where Everything Lives)
+
+```text
+ecommerce/
+├── backend/
+│   ├── app.js               # Main Express server, security, and route setup
+│   ├── auth.js              # Login, signup, JWT cookies, and admin/customer roles
+│   ├── shop.js              # Products, categories, orders, Razorpay, and admin APIs
+│   ├── modules/advanced.js  # Reviews, loyalty points, subscriptions, gift cards, support
+│   ├── db.js                # PostgreSQL connection (with automatic in-memory fallback)
+│   ├── mail.js              # Gmail SMTP email templates (Nodemailer)
+│   └── schema.sql           # Database tables
+├── frontend/
+│   ├── index.html           # Page title, SEO meta tags, and favicon
+│   └── src/
+│       ├── main.jsx         # React entry point
+│       ├── index.css        # Tailwind CSS theme colors & animations
+│       ├── api.js           # Axios client & INR (₹) price formatter
+│       ├── App.jsx          # Storefront, Cart, Checkout, Orders, Profile, Admin Portal
+│       └── pages/Modules.jsx# Rewards, Subscriptions, Gift Cards, and Help Center pages
+├── vercel.json              # Vercel multi-service deployment config
+└── .env.example             # Example environment variables
+```
+
+---
+
+## Run Locally
+
+1. **Backend**:
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
+2. **Frontend**:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+3. Open **http://localhost:5173/** in your browser.
+4. Register with the email set in `ADMIN_EMAIL` (`ogprimegod@gmail.com`) to access the **Admin Portal** (`/admin`).

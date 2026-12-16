@@ -1,0 +1,62 @@
+.christmas-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+@keyframes xmasSnowfall {
+  0% { transform: translateY(-10vh) translateX(0); }
+  50% { transform: translateY(45vh) translateX(16px); }
+  100% { transform: translateY(105vh) translateX(-12px); }
+}
+
+@keyframes santaFly {
+  0% { transform: translateX(-220px) translateY(0); opacity: 0.9; }
+  25% { transform: translateX(25vw) translateY(-10px); }
+  50% { transform: translateX(55vw) translateY(8px); }
+  75% { transform: translateX(85vw) translateY(-8px); }
+  100% { transform: translateX(115vw) translateY(0); opacity: 0.9; }
+}
+
+@keyframes snowmanSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -5%;
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(14, 165, 233, 0.45);
+  animation: xmasSnowfall linear infinite;
+}
+
+.xmas-santa {
+  position: absolute;
+  left: 0;
+  animation: santaFly 7s linear forwards;
+}
+
+.xmas-snowman {
+  position: fixed;
+  bottom: 12px;
+  pointer-events: none;
+  z-index: 6;
+  animation: snowmanSway 3.5s ease-in-out infinite;
+}
+
+.xmas-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake,
+  .xmas-santa {
+    display: none !important;
+  }
+  .xmas-snowman {
+    animation: none !important;
+  }
+}

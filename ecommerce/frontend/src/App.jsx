@@ -20,6 +20,7 @@ import {
 import toast from 'react-hot-toast';
 import api, { inr } from './api';
 import { RewardsPage, SubscriptionsPage, GiftCardsPage, SupportPage } from './pages/Modules';
+import ChristmasEffects from './components/ChristmasEffects';
 
 const Ctx = createContext();
 const useApp = () => useContext(Ctx);
@@ -276,32 +277,9 @@ function Nav({ q, setQ, cat, setCat, cats, allProducts, season, setSeason }) {
             {c.name}
           </button>
         ))}
-        <div className="flex items-center gap-2 ml-auto shrink-0">
-          <span className="text-xs text-white/80 hidden sm:inline">Season:</span>
-          <select
-            aria-label="Season animation"
-            value={season}
-            onChange={(e) => setSeason(e.target.value)}
-            className="bg-white/15 text-white text-xs font-semibold px-2 py-1 rounded cursor-pointer focus:outline-none"
-          >
-            <option value="christmas" className="text-black">❄️ Christmas Snow</option>
-            <option value="diwali" className="text-black">🎆 Diwali Crackers</option>
-            <option value="off" className="text-black">Off</option>
-          </select>
-          <Link to="/subscriptions" className="whitespace-nowrap hover:text-white/80 transition">
-            Subscriptions
-          </Link>
-          <Link to="/gift-cards" className="whitespace-nowrap hover:text-white/80 transition">
-            Gift Cards
-          </Link>
-          <Link to="/rewards" className="whitespace-nowrap hover:text-white/80 transition">
-            Rewards
-          </Link>
-          <Link to="/support" className="whitespace-nowrap hover:text-white/80 transition">
-            Support
-          </Link>
-          <Link to="/about" className="whitespace-nowrap hover:text-white/80 transition ml-2">
-            About Us
+        <div className="flex items-center gap-4 ml-auto shrink-0">
+          <Link to="/support" className="whitespace-nowrap hover:text-white/80 transition font-semibold">
+            Help Center
           </Link>
         </div>
       </div>
@@ -1398,8 +1376,8 @@ function Auth({ mode }) {
     e.preventDefault();
     try {
       if (mode === 'login') {
-        await login(f);
-        nav('/');
+        const u = await login(f);
+        nav(u?.role === 'admin' ? '/admin' : '/');
       } else {
         const r = await api.post('/auth/register', f);
         toast.success(r.data.message);
@@ -1564,7 +1542,11 @@ export default function App() {
   const v = {
     user,
     cart,
-    login: async (f) => setUser((await api.post('/auth/login', f)).data),
+    login: async (f) => {
+      const u = (await api.post('/auth/login', f)).data;
+      setUser(u);
+      return u;
+    },
     logout: async () => {
       await api.post('/auth/logout');
       setUser(null);
@@ -1597,7 +1579,7 @@ export default function App() {
   return (
     <Ctx.Provider value={v}>
       <div className="min-h-screen flex flex-col bg-[#FAF8F5] overflow-x-hidden relative">
-        <SeasonOverlay season={season} />
+        <ChristmasEffects />
         <Nav q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} allProducts={allProducts} season={season} setSeason={setSeason} />
         <div className="flex-1 relative z-10">
           <Routes>
@@ -1612,7 +1594,7 @@ export default function App() {
             <Route path="/rewards" element={<RewardsPage user={user} />} />
             <Route path="/subscriptions" element={<SubscriptionsPage user={user} />} />
             <Route path="/gift-cards" element={<GiftCardsPage user={user} />} />
-            <Route path="/support" element={<SupportPage user={user} />} />
+            <Route path="/support" element={<SupportPage user={user} season={season} setSeason={setSeason} />} />
             <Route path="/login" element={<Auth mode="login" />} />
             <Route path="/register" element={<Auth mode="register" />} />
             <Route path="/verify/:t" element={<Token kind="verify" />} />

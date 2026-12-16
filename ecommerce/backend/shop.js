@@ -47,6 +47,9 @@ r.post('/coupons/validate',(req,res)=>{const code=String(req.body?.code||'').tri
  if(!COUPONS[code])return res.status(404).json({error:'Invalid or expired coupon code'});
  res.json({code,discount_pct:COUPONS[code]})});
 r.get('/admin/stats',auth,admin,async(_,res)=>res.json((await db.query(`SELECT (SELECT COALESCE(SUM(total_paise),0) FROM orders WHERE status IN('paid','shipped','delivered'))revenue,(SELECT count(*) FROM orders)orders,(SELECT count(*) FROM users WHERE role='customer')customers,(SELECT count(*) FROM products)products`)).rows[0]));
+r.get('/admin/products',auth,admin,async(_,res)=>res.json((await db.query('SELECT p.*,c.name category FROM products p LEFT JOIN categories c ON c.id=p.category_id ORDER BY p.id DESC')).rows));
+r.delete('/admin/products/:id',auth,admin,async(req,res)=>{await db.query('DELETE FROM products WHERE id=$1',[req.params.id]);res.json({ok:true})});
+r.delete('/admin/categories/:id',auth,admin,async(req,res)=>{await db.query('DELETE FROM categories WHERE id=$1',[req.params.id]);res.json({ok:true})});
 r.post('/admin/products',auth,admin,async(req,res)=>{const p=z.object({name:z.string().min(2),description:z.string().optional(),price_paise:z.number().int().positive(),stock:z.number().int().min(0),discount_pct:z.number().int().min(0).max(90).default(0),category_id:z.number().int().optional(),image_url:z.string().url().optional().or(z.literal(''))}).safeParse(req.body);
  if(!p.success)return res.status(400).json({error:'Invalid product'});const d=p.data;
  res.json((await db.query('INSERT INTO products(name,description,price_paise,stock,discount_pct,category_id,image_url) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *',[d.name,d.description,d.price_paise,d.stock,d.discount_pct,d.category_id,d.image_url])).rows[0])});

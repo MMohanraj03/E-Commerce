@@ -31,6 +31,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 28,
         mrp_paise: 699900,
         stock: 35,
+        status: 'published',
         image_url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
@@ -145,6 +146,18 @@ if (process.env.DATABASE_URL) {
       else if (/ORDER BY.*price_paise DESC/i.test(s)) rows.sort((a, b) => b.price_paise - a.price_paise);
       else rows.sort((a, b) => b.id - a.id);
       return { rows };
+    }
+
+    if (/^DELETE FROM products WHERE id=/i.test(s)) {
+      const id = Number(params[0]);
+      state.products = state.products.filter((p) => p.id !== id);
+      return { rows: [{ id }] };
+    }
+
+    if (/^DELETE FROM categories WHERE id=/i.test(s)) {
+      const id = Number(params[0]);
+      state.categories = state.categories.filter((c) => c.id !== id);
+      return { rows: [{ id }] };
     }
 
     if (/^INSERT INTO products/i.test(s)) {
