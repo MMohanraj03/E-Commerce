@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --color-ivory: #FAF8F5;
+  --color-forest: #1B4332;
+  --color-forest-light: #2D6A4F;
+  --color-gold: #C9A227;
+  --color-ink: #14231E;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+@keyframes snowfall {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 0.9; }
+  50% { transform: translateY(45vh) translateX(18px); opacity: 0.85; }
+  100% { transform: translateY(105vh) translateX(-12px); opacity: 0.2; }
+}
+
+@keyframes firework {
+  0% { transform: scale(0.2); opacity: 1; }
+  60% { transform: scale(1.4); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.animate-snow { animation: snowfall linear infinite; }
+.animate-firework { animation: firework ease-out infinite; }
