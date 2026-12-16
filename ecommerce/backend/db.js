@@ -31,7 +31,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 28,
         mrp_paise: 699900,
         stock: 35,
-        image_url: svgImg('#0f172a', '#1d4ed8', '🎧', 'Sony Headphones'),
+        image_url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
       {
@@ -45,7 +45,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 30,
         mrp_paise: 499900,
         stock: 42,
-        image_url: svgImg('#1e293b', '#0284c7', '⌚', 'Smart Watch Pro'),
+        image_url: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
       {
@@ -59,7 +59,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 20,
         mrp_paise: 312400,
         stock: 60,
-        image_url: svgImg('#7c2d12', '#ea580c', '👟', 'Running Sneakers'),
+        image_url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
       {
@@ -73,7 +73,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 15,
         mrp_paise: 411600,
         stock: 15,
-        image_url: svgImg('#134e4a', '#0d9488', '🫖', 'Cast-Iron Kettle'),
+        image_url: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
       {
@@ -87,7 +87,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 10,
         mrp_paise: 55400,
         stock: 50,
-        image_url: svgImg('#14532d', '#16a34a', '🍵', 'Nilgiri Sencha'),
+        image_url: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
       {
@@ -101,7 +101,7 @@ if (process.env.DATABASE_URL) {
         discount_pct: 12,
         mrp_paise: 215800,
         stock: 20,
-        image_url: svgImg('#3b0764', '#9333ea', '🏺', 'Ceramic Kyusu'),
+        image_url: 'https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=600&q=80',
         created_at: new Date(),
       },
     ],

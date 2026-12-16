@@ -37,28 +37,28 @@ const svgCard = (bg1, bg2, icon, label) =>
   )}`;
 
 const CAT_IMAGES = {
-  Electronics: svgCard('#0f172a', '#1d4ed8', '🎧', 'Electronics'),
-  Fashion: svgCard('#7c2d12', '#ea580c', '👟', 'Fashion'),
-  'Home & Kitchen': svgCard('#134e4a', '#0d9488', '🫖', 'Home & Kitchen'),
-  'Tea & Beverages': svgCard('#14532d', '#16a34a', '🍵', 'Tea & Beverages'),
-  Teaware: svgCard('#3b0764', '#9333ea', '🏺', 'Teaware'),
+  Electronics: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80',
+  Fashion: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80',
+  'Home & Kitchen': 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80',
+  'Tea & Beverages': 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=300&q=80',
+  Teaware: 'https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=300&q=80',
 };
 
 function SeasonOverlay({ season }) {
   if (season === 'off') return null;
   if (season === 'christmas') {
     return (
-      <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden" aria-hidden="true">
-        {Array.from({ length: 24 }).map((_, i) => (
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-40" aria-hidden="true">
+        {Array.from({ length: 12 }).map((_, i) => (
           <span
             key={i}
-            className="animate-snow absolute text-white drop-shadow-sm select-none"
+            className="animate-snow absolute text-sky-200 select-none"
             style={{
-              left: `${(i * 4.2) % 100}%`,
+              left: `${(i * 8.3) % 100}%`,
               top: '-5%',
-              fontSize: `${12 + (i % 4) * 5}px`,
-              animationDuration: `${6 + (i % 5) * 2}s`,
-              animationDelay: `${(i % 6) * 0.8}s`,
+              fontSize: `${10 + (i % 3) * 3}px`,
+              animationDuration: `${8 + (i % 4) * 2}s`,
+              animationDelay: `${(i % 5) * 0.9}s`,
             }}
           >
             ❄️
@@ -68,17 +68,17 @@ function SeasonOverlay({ season }) {
     );
   }
   return (
-    <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden" aria-hidden="true">
-      {Array.from({ length: 14 }).map((_, i) => (
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-40" aria-hidden="true">
+      {Array.from({ length: 8 }).map((_, i) => (
         <span
           key={i}
           className="animate-firework absolute select-none"
           style={{
-            left: `${8 + ((i * 13) % 84)}%`,
-            top: `${10 + ((i * 17) % 70)}%`,
-            fontSize: `${22 + (i % 3) * 10}px`,
-            animationDuration: `${1.8 + (i % 4) * 0.5}s`,
-            animationDelay: `${(i % 5) * 0.4}s`,
+            left: `${10 + ((i * 13) % 80)}%`,
+            top: `${15 + ((i * 17) % 65)}%`,
+            fontSize: `${18 + (i % 2) * 6}px`,
+            animationDuration: `${2.2 + (i % 3) * 0.6}s`,
+            animationDelay: `${(i % 4) * 0.5}s`,
           }}
         >
           {i % 2 === 0 ? '🎆' : '✨'}
@@ -316,32 +316,25 @@ const fallbackImg = (label) =>
 
 const HERO_SLIDES = [
   {
-    tag: 'Summer Sale',
-    title: 'COLLECTIONS',
-    subtitle: 'UPTO 65% OFF',
-    image: svgCard('#1e1b4b', '#4338ca', '🛍️', 'Summer Collections'),
-    cat: 'Fashion',
+    tag: 'Single-Estate Harvests',
+    title: 'CRAFTED FOR THE KETTLE',
+    subtitle: 'Up to 30% Off Signature Teas & Teaware',
+    image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1400&q=80',
+    cat: 'Home & Kitchen',
   },
   {
     tag: 'New Arrivals',
-    title: 'WINTER SALE',
-    subtitle: 'Premium Sound & Electronics — Up to 30% Off',
-    image: svgCard('#061438', '#1d4ed8', '🎧', 'Wireless Audio'),
+    title: 'PREMIUM AUDIO & TECH',
+    subtitle: 'Wireless Sound & Smart Wearables',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80',
     cat: 'Electronics',
   },
   {
-    tag: 'Single-Estate',
-    title: 'TEA & TEAWARE',
-    subtitle: 'Handpicked Nilgiri & Assam Harvests',
-    image: svgCard('#064e3b', '#059669', '🍵', 'Single-Estate Tea'),
+    tag: 'Nilgiri & Assam',
+    title: 'PURE LEAF COLLECTIONS',
+    subtitle: 'Direct-Trade Loose Leaf Teas',
+    image: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=1400&q=80',
     cat: 'Tea & Beverages',
-  },
-  {
-    tag: 'Best Sellers',
-    title: 'HOME & KITCHEN',
-    subtitle: 'Cast-Iron Kettles & Stoneware',
-    image: svgCard('#312e81', '#0284c7', '🫖', 'Cast-Iron Kettles'),
-    cat: 'Home & Kitchen',
   },
 ];
 
@@ -405,102 +398,105 @@ function Shop({ q, setQ, cat, setCat, cats }) {
 
   return (
     <main className="bg-white min-h-screen pb-14">
-      {/* Auto-Rotating Hero Banner (every 3s) */}
-      <section className="bg-gradient-to-r from-[#061438] via-[#0B2B7B] to-[#1A4FD6] text-white relative">
-        <div className="max-w-7xl mx-auto px-6 py-10 md:py-14 grid md:grid-cols-2 items-center gap-8">
-          <div className="text-center md:text-left">
-            <span className="text-[#93C5FD] font-semibold text-sm md:text-base uppercase tracking-wider block mb-1">
-              {currentSlide.tag}
-            </span>
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
-              {currentSlide.title}
-            </h1>
-            <p className="mt-2 text-xl md:text-2xl font-bold text-[#FFD814]">{currentSlide.subtitle}</p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
-              <button
-                onClick={() => setCat(currentSlide.cat)}
-                className="bg-[#020817] hover:bg-black text-white px-7 py-2.5 rounded-full font-semibold text-sm cursor-pointer transition border border-white/20"
-              >
-                Shop Now
-              </button>
-              <button
-                onClick={() => setSort('low')}
-                className="bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-full font-semibold text-sm cursor-pointer transition"
-              >
-                Explore Deals
-              </button>
+      {/* Rounded 24px Light-Green Hero Banner */}
+      <section className="max-w-7xl mx-auto px-4 md:px-6 pt-6">
+        <div className="rounded-3xl bg-gradient-to-r from-[#DCFCE7] via-[#BBF7D0] to-[#86EFAC] text-gray-900 relative overflow-hidden shadow-sm">
+          <div className="px-6 md:px-12 py-10 md:py-14 grid md:grid-cols-2 items-center gap-8">
+            <div className="text-center md:text-left">
+              <span className="inline-block bg-white/80 text-[#16A34A] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                {currentSlide.tag}
+              </span>
+              <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                {currentSlide.title}
+              </h1>
+              <p className="mt-2 text-base md:text-lg font-medium text-gray-700">{currentSlide.subtitle}</p>
+              <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
+                <button
+                  onClick={() => setCat(currentSlide.cat)}
+                  className="bg-[#16A34A] hover:bg-[#15803D] text-white px-7 py-2.5 rounded-full font-semibold text-sm cursor-pointer transition shadow-sm"
+                >
+                  Shop Now
+                </button>
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <img
+                key={currentSlide.image}
+                src={currentSlide.image}
+                alt={currentSlide.title}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = fallbackImg(currentSlide.title);
+                }}
+                className="rounded-2xl shadow-lg h-60 md:h-72 object-cover w-full max-w-md transition duration-500"
+              />
             </div>
           </div>
-          <div className="flex justify-center">
-            <img
-              key={currentSlide.image}
-              src={currentSlide.image}
-              alt={currentSlide.title}
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = fallbackImg(currentSlide.title);
-              }}
-              className="rounded-xl shadow-2xl h-64 md:h-72 object-cover w-full max-w-md transition duration-500"
-            />
+          <div className="flex justify-center gap-2 pb-4">
+            {HERO_SLIDES.map((_, i) => (
+              <button
+                key={i}
+                aria-label={`Slide ${i + 1}`}
+                onClick={() => setSlide(i)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  slide === i ? 'w-6 bg-[#16A34A]' : 'w-2 bg-gray-400/50'
+                }`}
+              />
+            ))}
           </div>
-        </div>
-        <div className="flex justify-center gap-2 pb-4">
-          {HERO_SLIDES.map((_, i) => (
-            <button
-              key={i}
-              aria-label={`Slide ${i + 1}`}
-              onClick={() => setSlide(i)}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                slide === i ? 'w-6 bg-white' : 'w-2 bg-white/40'
-              }`}
-            />
-          ))}
         </div>
       </section>
 
-      {/* Circular Category Strip */}
-      <section className="max-w-7xl mx-auto px-4 md:px-6 py-8 border-b border-gray-100">
-        <div className="flex items-center justify-center md:justify-between gap-6 overflow-x-auto pb-2">
-          {cats.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setCat(c.name)}
-              className="flex flex-col items-center gap-2 group cursor-pointer shrink-0"
-            >
-              <div
-                className={`w-16 h-16 rounded-full bg-gray-100 border-2 overflow-hidden flex items-center justify-center group-hover:border-[#00825B] transition ${
-                  cat === c.name ? 'border-[#00825B] ring-2 ring-[#00825B]/20' : 'border-gray-200'
+      {/* Best Categories Pastel Cards */}
+      <section className="max-w-7xl mx-auto px-4 md:px-6 py-8">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-extrabold text-gray-900">Best Categories</h2>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+          {cats.map((c, idx) => {
+            const pastels = ['bg-emerald-50', 'bg-orange-50', 'bg-pink-50', 'bg-amber-50', 'bg-purple-50'];
+            return (
+              <button
+                key={c.id}
+                onClick={() => setCat(c.name)}
+                className={`${pastels[idx % pastels.length]} rounded-2xl p-4 flex flex-col items-center gap-3 hover:-translate-y-1 hover:shadow-md transition cursor-pointer border ${
+                  cat === c.name ? 'border-[#16A34A] ring-2 ring-[#16A34A]/20' : 'border-transparent'
                 }`}
               >
-                <img
-                  src={
-                    CAT_IMAGES[c.name] || svgCard('#00825B', '#065f46', '🛒', c.name)
-                  }
-                  alt={c.name}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = fallbackImg(c.name);
-                  }}
-                  className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
-                />
-              </div>
-              <span className="text-xs font-semibold text-gray-700 group-hover:text-[#00825B]">{c.name}</span>
-            </button>
-          ))}
+                <div className="w-20 h-20 rounded-xl overflow-hidden bg-white shadow-xs">
+                  <img
+                    src={CAT_IMAGES[c.name] || svgCard('#16A34A', '#15803D', '🛒', c.name)}
+                    alt={c.name}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = fallbackImg(c.name);
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="text-xs font-bold text-gray-800">{c.name}</span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 mt-6">
         {/* Sort & Results Header */}
-        <div className="bg-white rounded-lg px-4 py-3 mb-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium text-gray-700">
-            {cat ? `Showing "${cat}"` : 'Showing all products'}
-            {q ? ` matching "${q}"` : ''}
-          </p>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500 font-semibold">Sort by:</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h2 className="text-xl font-extrabold text-gray-900">
+            {cat ? cat : 'For You'}
+          </h2>
+          <div className="flex items-center gap-3">
+            {cat && (
+              <button onClick={() => setCat('')} className="text-xs font-semibold text-[#16A34A] hover:underline cursor-pointer">
+                See All Products
+              </button>
+            )}
             <select
-              className="border border-gray-300 rounded-md px-2.5 py-1.5 text-sm bg-white focus:outline-none"
+              className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
             >
@@ -1600,10 +1596,10 @@ export default function App() {
 
   return (
     <Ctx.Provider value={v}>
-      <div className="min-h-screen flex flex-col bg-[#EAEDED]">
+      <div className="min-h-screen flex flex-col bg-[#FAF8F5] overflow-x-hidden relative">
         <SeasonOverlay season={season} />
         <Nav q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} allProducts={allProducts} season={season} setSeason={setSeason} />
-        <div className="flex-1">
+        <div className="flex-1 relative z-10">
           <Routes>
             <Route path="/" element={<Shop q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} />} />
             <Route path="/admin" element={<AdminDashboard cats={cats} refreshCats={refreshCats} />} />
@@ -1624,8 +1620,36 @@ export default function App() {
             <Route path="/about" element={<Msg t="About us" s="Leaf & Kettle is your online marketplace for Electronics, Fashion, Home & Kitchen, and Single-Estate Teas." />} />
           </Routes>
         </div>
-        <footer className="bg-[#131921] text-gray-300 py-8 px-6 text-center text-sm">
-          © {new Date().getFullYear()} Leaf &amp; Kettle Marketplace — All rights reserved.
+        <footer className="bg-[#1B4332] text-[#FAF8F5] py-12 px-6 relative z-10">
+          <div className="max-w-7xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+            <div>
+              <p className="font-serif text-xl font-bold">Leaf &amp; Kettle.</p>
+              <p className="text-white/75 mt-2 text-xs leading-relaxed">
+                Single-estate teas from the Nilgiris and Assam, paired with handcrafted teaware and lifestyle essentials.
+              </p>
+            </div>
+            <div>
+              <p className="font-bold uppercase text-xs tracking-wider text-[#C9A227] mb-3">Shop</p>
+              <ul className="space-y-2 text-white/80 text-xs">
+                <li><Link to="/" className="hover:text-white">All Products</Link></li>
+                <li><Link to="/subscriptions" className="hover:text-white">Tea Subscriptions</Link></li>
+                <li><Link to="/gift-cards" className="hover:text-white">Gift Cards</Link></li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-bold uppercase text-xs tracking-wider text-[#C9A227] mb-3">Customer Care</p>
+              <ul className="space-y-2 text-white/80 text-xs">
+                <li><Link to="/rewards" className="hover:text-white">Loyalty &amp; Rewards</Link></li>
+                <li><Link to="/support" className="hover:text-white">Support Center</Link></li>
+                <li><Link to="/orders" className="hover:text-white">Track Orders</Link></li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-bold uppercase text-xs tracking-wider text-[#C9A227] mb-3">Payments &amp; Trust</p>
+              <p className="text-xs text-white/80">Razorpay · UPI · Cards · NetBanking</p>
+              <p className="text-xs text-white/60 mt-4">© {new Date().getFullYear()} Leaf &amp; Kettle</p>
+            </div>
+          </div>
         </footer>
       </div>
     </Ctx.Provider>
