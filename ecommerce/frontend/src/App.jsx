@@ -220,10 +220,19 @@ function Nav({ q, setQ, cat, setCat, cats, allProducts, season, setSeason }) {
               {user.role === 'admin' && (
                 <Link
                   to="/admin"
-                  className="bg-[#2874F0] hover:bg-[#1b63d8] px-3 py-1.5 rounded-md font-semibold flex items-center gap-1.5"
+                  className="bg-[#2874F0] hover:bg-[#1b63d8] px-3 py-1.5 rounded-md font-semibold flex items-center gap-1.5 text-white"
                 >
                   <Settings size={14} />
                   <span>Admin</span>
+                </Link>
+              )}
+              {user.role === 'worker' && (
+                <Link
+                  to="/worker"
+                  className="bg-[#16A34A] hover:bg-[#15803D] px-3 py-1.5 rounded-md font-semibold flex items-center gap-1.5 text-white"
+                >
+                  <Package size={14} />
+                  <span>Worker Portal</span>
                 </Link>
               )}
               <Link to="/profile" className="hover:text-[#FEBD69] transition">
@@ -715,6 +724,62 @@ function Shop({ q, setQ, cat, setCat, cats }) {
           </div>
         </div>
       )}
+    </main>
+  );
+}
+
+function WorkerDashboard() {
+  const { user } = useApp();
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    if (user?.role === 'worker' || user?.role === 'admin') {
+      api.get('/products').then((r) => setProducts(r.data)).catch(() => {});
+    }
+  }, [user]);
+
+  if (!user || (user.role !== 'worker' && user.role !== 'admin')) {
+    return <Navigate to="/login" />;
+  }
+
+  return (
+    <main className="max-w-5xl mx-auto px-6 py-10 space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-extrabold text-gray-900">Worker Operations Portal</h1>
+          <p className="text-sm text-gray-500">Inventory stock levels &amp; fulfillment overview (read-only pricing).</p>
+        </div>
+        <Link to="/" className="text-sm font-semibold text-[#16A34A] hover:underline">
+          ← Storefront
+        </Link>
+      </div>
+      <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs overflow-x-auto">
+        <h2 className="font-bold text-lg mb-4">Inventory &amp; Stock Status</h2>
+        <table className="w-full text-sm text-left">
+          <thead className="bg-gray-50 text-gray-600 uppercase text-xs">
+            <tr>
+              <th className="py-3 px-3">Product</th>
+              <th className="py-3 px-3">Category</th>
+              <th className="py-3 px-3">Stock</th>
+              <th className="py-3 px-3">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {products.map((p) => (
+              <tr key={p.id}>
+                <td className="py-3 px-3 font-semibold">{p.name}</td>
+                <td className="py-3 px-3 text-gray-500">{p.category}</td>
+                <td className="py-3 px-3 font-bold">{p.stock}</td>
+                <td className="py-3 px-3">
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${p.stock < 20 ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                    {p.stock < 1 ? 'Out of Stock' : p.stock < 20 ? 'Low Stock' : 'In Stock'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </main>
   );
 }
@@ -1377,7 +1442,7 @@ function Auth({ mode }) {
     try {
       if (mode === 'login') {
         const u = await login(f);
-        nav(u?.role === 'admin' ? '/admin' : '/');
+        nav(u?.role === 'admin' ? '/admin' : u?.role === 'worker' ? '/worker' : '/');
       } else {
         const r = await api.post('/auth/register', f);
         toast.success(r.data.message);
@@ -1585,6 +1650,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Shop q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} />} />
             <Route path="/admin" element={<AdminDashboard cats={cats} refreshCats={refreshCats} />} />
+            <Route path="/worker" element={<WorkerDashboard />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/success" element={<Msg t="Payment received" s="Your order is confirmed. A receipt is on its way to your inbox." to="/orders" />} />
