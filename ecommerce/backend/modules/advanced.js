@@ -205,4 +205,101 @@ r.get('/admin/audit-logs', auth, admin, (req, res) => {
   res.json(mem.auditLogs);
 });
 
+// 8. Employee Tasks & Leave Requests
+const empMem = {
+  tasks: [
+    { id: 1, title: 'Pack Nilgiri Sencha orders', priority: 'High', status: 'In Progress', deadline: '2026-12-18' },
+    { id: 2, title: 'Verify Cast-Iron Kettle stock', priority: 'Medium', status: 'Assigned', deadline: '2026-12-19' },
+  ],
+  leaves: [],
+  seq: { tasks: 3, leaves: 1 },
+};
+
+r.get('/employee/tasks', auth, (req, res) => res.json(empMem.tasks));
+r.patch('/employee/tasks/:id', auth, (req, res) => {
+  const t = empMem.tasks.find((x) => x.id === Number(req.params.id));
+  if (!t) return res.status(404).json({ error: 'Task not found' });
+  if (req.body.status) t.status = req.body.status;
+  res.json(t);
+});
+r.get('/employee/leaves', auth, (req, res) => res.json(empMem.leaves));
+r.post('/employee/leaves', auth, (req, res) => {
+  const lv = { id: empMem.seq.leaves++, reason: req.body.reason || 'Personal', date: req.body.date, status: 'Pending' };
+  empMem.leaves.unshift(lv);
+  res.json(lv);
+});
+
+// 9. AI Shopping Assistant
+const db = require('../db');
+r.post('/ai/assist', async (req, res) => {
+  const q = String(req.body?.query || '').trim().toLowerCase();
+  if (!q) return res.status(400).json({ error: 'Please ask a question' });
+
+  const { rows: products } = await db.query('SELECT * FROM products');
+  const budgetMatch = q.match(/(\d{3,6})/);
+  const maxRupees = budgetMatch ? Number(budgetMatch[1]) : null;
+
+  let matches = products.filter(
+    (p) =>
+      p.name.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      (p.brand && p.brand.toLowerCase().includes(q)) ||
+      q.split(/\s+/).some((w) => w.length > 3 && (p.name.toLowerCase().includes(w) || p.category.toLowerCase().includes(w)))
+  );
+
+  if (maxRupees) {
+    matches = (matches.length ? matches : products).filter((p) => p.price_paise / 100 <= maxRupees);
+  }
+
+  if (q.includes('deliver') || q.includes('ship') || q.includes('return')) {
+    return res.json({
+      reply: 'We offer Free Delivery on orders over ₹999 (2–3 days in metros, 4–6 days elsewhere) and easy 7-day returns.',
+      products: matches.slice(0, 3),
+    });
+  }
+
+  const top = (matches.length ? matches : products).slice(0, 3);
+  res.json({
+    reply: matches.length
+      ? `Here are the top ${top.length} picks matching your request:`
+      : `Here are some popular recommendations from Leaf & Kettle.in:`,
+    products: top,
+  });
+});
+
+// 10. Cookie Consent Logging (DPDP Act 2023)
+const { setConsentCookie, clearNonEssentialCookies, cookieName } = require('../cookies');
+const consentLogs = [];
+
+r.get('/consent', (req, res) => {
+  const raw = req.cookies?.[cookieName('lk_consent')];
+  if (!raw) return res.json(null);
+  try {
+    return res.json(JSON.parse(raw));
+  } catch {
+    return res.json(null);
+  }
+});
+
+r.post('/consent', (req, res) => {
+  const p = z
+    .object({
+      version: z.string().default('1.0'),
+      preferences: z.boolean(),
+      analytics: z.boolean(),
+      marketing: z.boolean(),
+    })
+    .safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid consent payload', code: 'INVALID_CONSENT' });
+
+  const record = {
+    ...p.data,
+    timestamp: new Date().toISOString(),
+  };
+  consentLogs.unshift({ id: consentLogs.length + 1, ...record });
+  setConsentCookie(res, record);
+  clearNonEssentialCookies(res, record);
+  res.json(record);
+});
+
 module.exports = r;

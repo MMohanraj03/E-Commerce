@@ -91,7 +91,7 @@ export default function ChristmasEffects() {
   if (!active) return null;
 
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-  const flakeCount = isMobile ? 22 : 45;
+  const flakeCount = isMobile ? 18 : 36;
 
   return (
     <div className={`christmas-overlay ${paused ? 'xmas-paused' : ''}`} aria-hidden="true">

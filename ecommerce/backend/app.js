@@ -53,5 +53,9 @@ app.use((err, req, res, next) => {
 });
 
 // 9. Start the server
+const { connectToMongoDB } = require('./mongo');
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`API running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`API running on port ${PORT}`);
+  connectToMongoDB();
+});

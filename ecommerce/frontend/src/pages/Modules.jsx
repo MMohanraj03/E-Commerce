@@ -238,9 +238,11 @@ export function SupportPage({ user, season, setSeason }) {
             <option>Order Issue</option>
             <option>Return &amp; Refund</option>
             <option>Subscription Help</option>
+            <option>Become a Worker / Seller</option>
+            <option>Request Admin Access</option>
             <option>General Inquiry</option>
           </select>
-          <textarea required rows={3} className={inp} placeholder="Describe your issue..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+          <textarea required rows={3} className={inp} placeholder="Describe your issue or worker/seller product details..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
           <button className={btn + ' w-full'}>Submit Ticket</button>
         </form>
         <div className={card + ' space-y-3'}>
