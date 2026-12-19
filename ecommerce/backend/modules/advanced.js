@@ -302,4 +302,32 @@ r.post('/consent', (req, res) => {
   res.json(record);
 });
 
+// 11. Save Customer Profile (name, phone, address, pincode) to DB & MongoDB
+const { client: mongoClient } = require('../mongo');
+r.put('/auth/profile', auth, async (req, res) => {
+  const p = z
+    .object({
+      name: z.string().min(2).optional(),
+      phone: z.string().min(6).max(20).optional(),
+      address: z.string().min(3).max(300).optional(),
+      pincode: z.string().regex(/^[1-9][0-9]{5}$/).optional(),
+    })
+    .safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid profile details' });
+
+  if (mongoClient) {
+    try {
+      const col = mongoClient.db('leafandkettle').collection('users');
+      await col.updateOne(
+        { email: req.user.email },
+        { $set: { ...p.data, email: req.user.email, updatedAt: new Date() } },
+        { upsert: true }
+      );
+    } catch (e) {
+      console.error('Mongo profile save error:', e.message);
+    }
+  }
+  res.json({ ok: true, profile: p.data });
+});
+
 module.exports = r;

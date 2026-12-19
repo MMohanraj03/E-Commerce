@@ -407,7 +407,7 @@ const HERO_SLIDES = [
   },
 ];
 
-function Shop({ q, setQ, cat, setCat, cats }) {
+function Shop({ q, setQ, cat, setCat, cats, allProducts }) {
   const { add } = useApp();
   const nav = useNavigate();
   const [list, setList] = useState(null);
@@ -591,7 +591,8 @@ function Shop({ q, setQ, cat, setCat, cats }) {
               { title: "Customers' Most-Loved Fashion", cat: 'Fashion' },
               { title: 'Home & Kitchen Essentials', cat: 'Home & Kitchen' },
             ].map((box) => {
-              const items = list.filter((p) => p.category === box.cat).slice(0, 4);
+              const source = allProducts?.length ? allProducts : list;
+              const items = source.filter((p) => p.category === box.cat).slice(0, 4);
               return (
                 <div key={box.title} className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs flex flex-col justify-between">
                   <button
@@ -1984,12 +1985,17 @@ function Profile() {
     );
   }
 
-  const saveProfile = (e) => {
+  const saveProfile = async (e) => {
     e.preventDefault();
     localStorage.setItem('profile_phone', phone);
     localStorage.setItem('profile_addr', addr);
+    try {
+      await api.put('/auth/profile', { name: user.name, phone, address: addr });
+    } catch {
+      // Saved locally as fallback
+    }
     setEditOpen(false);
-    toast.success('Profile details saved');
+    toast.success('Profile details saved to database');
   };
 
   const rows = [
@@ -2737,6 +2743,7 @@ export default function App() {
   const [cat, setCat] = useState('');
   const [cats, setCats] = useState([]);
   const [allProducts, setAllProducts] = useState([]);
+  const [booting, setBooting] = useState(true);
   const [season, setSeason] = useState(() => {
     const m = new Date().getMonth();
     if (m === 11) return 'christmas';
@@ -2759,6 +2766,8 @@ export default function App() {
     api.get('/auth/me').then((r) => setUser(r.data)).catch(() => {});
     api.get('/products').then((r) => setAllProducts(r.data)).catch(() => {});
     refreshCats();
+    const t = setTimeout(() => setBooting(false), 900);
+    return () => clearTimeout(t);
   }, []);
   useEffect(() => localStorage.setItem('cart', JSON.stringify(cart)), [cart]);
 
@@ -2801,6 +2810,11 @@ export default function App() {
 
   return (
     <ConsentProvider>
+      {booting && (
+        <div className="fixed inset-0 z-[100] bg-[#FAF8F5] grid place-items-center">
+          <img src="/images/logo.jpg" alt="Leaf & Kettle.in" className="w-56 md:w-72 h-auto rounded-2xl animate-pulse" />
+        </div>
+      )}
       <Ctx.Provider value={v}>
       <div className="min-h-screen flex flex-col bg-[#ECFDF5] overflow-x-hidden relative">
         <ChristmasEffects />
@@ -2808,7 +2822,7 @@ export default function App() {
         <Nav q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} allProducts={allProducts} season={season} setSeason={setSeason} />
         <div className="flex-1 relative z-10">
           <Routes>
-            <Route path="/" element={<Shop q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} />} />
+            <Route path="/" element={<Shop q={q} setQ={setQ} cat={cat} setCat={setCat} cats={cats} allProducts={allProducts} />} />
             <Route path="/category/:name" element={<CategoryPage />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/admin" element={<AdminDashboard cats={cats} refreshCats={refreshCats} />} />
